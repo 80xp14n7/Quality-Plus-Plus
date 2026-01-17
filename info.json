@@ -1,12 +1,12 @@
 {
-  "name": "Quality-Plus-Plus",
-  "version": "0.0.12",
+  "name": "More-Quality-Plus-Plus",
+  "version": "0.0.1",
   "factorio_version": "2.0",
-  "title": "Quality++  |  Extended Qualities",
-  "author": "Puzz1ebox",
+  "title": "Quality²  |  More Extended Qualities",
+  "author": "Catalyss",
   "homepage": "",
   "license": "MIT",
-  "description": "An expansion to the quality system in Factorio.",
+  "description": "Fork of 'Quality++' to add more procedural qualities.",
   "quality_required": true,
   "dependencies": [
     "base >= 2.0",
