@@ -1,157 +1,260 @@
--- quality.lua
-
-local EXTRA_COUNT = settings.startup["qpp-extra-quality-count"].value
+-- ============================================================
+-- Quality ++ settings.lua
+-- ============================================================
 
 ----------------------------------------------------------------
 -- Base qualities
 ----------------------------------------------------------------
 
 local mod_qualities = {
-	"mythical",
-	"masterwork",
-	"wondrous",
-	"artifactual"
-}
-
-local quality_defs = {
-	mythical = {
-		type = "quality",
-		name = "mythical",
-		level = 6,
-		order = "f",
-		color = {214, 169, 32, 255},
-		next_probability = 0.1,
-		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-mythical.png",
-		beacon_power_usage_multiplier = 1/8,
-		mining_drill_resource_drain_multiplier = 1/8,
-		science_pack_drain_multiplier = 94/100,
-		crafting_machine_energy_usage_multiplier = 2/3,
-	},
-	masterwork = {
-		type = "quality",
-		name = "masterwork",
-		level = 7,
-		order = "g",
-		color = {230, 11, 30, 255},
-		next_probability = 0.1,
-		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-masterwork.png",
-		beacon_power_usage_multiplier = 1/10,
-		mining_drill_resource_drain_multiplier = 1/10,
-		science_pack_drain_multiplier = 93/100,
-		crafting_machine_energy_usage_multiplier = 1/2,
-	},
-	wondrous = {
-		type = "quality",
-		name = "wondrous",
-		level = 8,
-		order = "h",
-		color = {217, 13, 145, 255},
-		next_probability = 0.1,
-		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-wondrous.png",
-		beacon_power_usage_multiplier = 1/12,
-		mining_drill_resource_drain_multiplier = 1/12,
-		science_pack_drain_multiplier = 92/100,
-		crafting_machine_energy_usage_multiplier = 1/3,
-	},
-	artifactual = {
-		type = "quality",
-		name = "artifactual",
-		level = 10,
-		order = "i",
-		color = {98, 181, 179, 255},
-		next_probability = 0.0,
-		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-artifactual.png",
-		beacon_power_usage_multiplier = 1/20,
-		mining_drill_resource_drain_multiplier = 1/20,
-		science_pack_drain_multiplier = 90/100,
-		crafting_machine_energy_usage_multiplier = 1/4,
-	},
+  "mythical",
+  "masterwork",
+  "wondrous",
+  "artifactual"
 }
 
 ----------------------------------------------------------------
--- Procedural qualities
+-- Default values
 ----------------------------------------------------------------
 
-local BASE_LEVEL = quality_defs.artifactual.level
-local BASE_ORDER = string.byte("i")
-local BASE_ICON  = quality_defs.artifactual.icon
+local default_levels = {
+  mythical    = 6,
+  masterwork  = 7,
+  wondrous    = 8,
+  artifactual = 10,
+}
+
+local default_next_prob = {
+  mythical    = 0.10,
+  masterwork  = 0.10,
+  wondrous    = 0.10,
+  artifactual = 0.00,
+}
+
+local default_beacon = {
+  mythical    = 1/8,
+  masterwork  = 1/10,
+  wondrous    = 1/12,
+  artifactual = 1/20,
+}
+
+local default_drill = {
+  mythical    = 1/8,
+  masterwork  = 1/10,
+  wondrous    = 1/12,
+  artifactual = 1/20,
+}
+
+local default_science = {
+  mythical    = 1 - (default_levels.mythical / 100),
+  masterwork  = 1 - (default_levels.masterwork / 100),
+  wondrous    = 1 - (default_levels.wondrous / 100),
+  artifactual = 1 - (default_levels.artifactual / 100),
+}
+
+local default_crafting = {
+  mythical    = 2/3,
+  masterwork  = 1/2,
+  wondrous    = 1/3,
+  artifactual = 1/4,
+}
+
+----------------------------------------------------------------
+-- Global balancing header
+----------------------------------------------------------------
+
+data:extend({
+  {
+    type = "bool-setting",
+    name = "sep-multiplier-header",
+    setting_type = "startup",
+    order = "0-a-0",
+    default_value = false,
+    allow_blank = true,
+    localised_name = {
+      "",
+      "[font=default-bold]======== Balancing Settings ========[/font]"
+    }
+  },
+  {
+    type = "int-setting",
+    name = "qpp-extra-quality-count",
+    setting_type = "startup",
+    order = "0-a-1",
+    minimum = 0,
+    maximum = 200,
+    default_value = 50
+  }
+})
+
+----------------------------------------------------------------
+-- Generate extra qualities (procedural)
+----------------------------------------------------------------
+
+local EXTRA_COUNT = settings.startup["qpp-extra-quality-count"].value
+local BASE_LEVEL  = default_levels.artifactual
 
 for i = 1, EXTRA_COUNT do
-	local name = "transcendent_" .. i
+  local q = "transcendent_" .. i
 
-	mod_qualities[#mod_qualities + 1] = name
+  table.insert(mod_qualities, q)
 
-	quality_defs[name] = {
-		type = "quality",
-		name = name,
-		level = BASE_LEVEL + i,
-		order = string.char(BASE_ORDER + i),
-		subgroup = "qualities",
-		icon = BASE_ICON,
-
-		next_probability = math.max(0.1 - (i * 0.0005), 0),
-
-		beacon_power_usage_multiplier = 1 / (20 + i),
-		mining_drill_resource_drain_multiplier = 1 / (20 + i),
-		science_pack_drain_multiplier = math.max(0.90 - (i * 0.0003), 0.80),
-		crafting_machine_energy_usage_multiplier = math.max(0.25 - (i * 0.0005), 0.10),
-
-		color = {
-			100 + (i * 3) % 155,
-			180 - (i * 2) % 120,
-			200 + (i * 5) % 55,
-			255
-		}
-	}
+  default_levels[q]    = BASE_LEVEL + i
+  default_next_prob[q] = math.max(0.10 - (i * 0.0005), 0)
+  default_beacon[q]    = 1 / (20 + i)
+  default_drill[q]     = 1 / (20 + i)
+  default_science[q]   = math.max(0.90 - (i * 0.0003), 0.80)
+  default_crafting[q]  = math.max(0.25 - (i * 0.0005), 0.10)
 end
 
 ----------------------------------------------------------------
--- Enable filtering
+-- Helpers
 ----------------------------------------------------------------
 
-local enabled = {}
-for _, q in ipairs(mod_qualities) do
-	if settings.startup["sep-multiplier-header-m-" .. q]
-	   and settings.startup["sep-multiplier-header-m-" .. q].value then
-		table.insert(enabled, q)
-	end
+local function firstToUpper(str)
+  return (str:gsub("^%l", string.upper))
 end
 
 ----------------------------------------------------------------
--- Register hidden prototypes
+-- Per-quality settings
 ----------------------------------------------------------------
 
-for _, q in ipairs(mod_qualities) do
-	local def = table.deepcopy(quality_defs[q])
-	def.hidden = true
-	data:extend{ def }
+for i, q in ipairs(mod_qualities) do
+  data:extend({
+    {
+      type = "bool-setting",
+      name = "sep-multiplier-header-m-" .. q,
+      setting_type = "startup",
+      order = i .. "-a-" .. q,
+      default_value = true,
+      allow_blank = true,
+      localised_name = {
+        "",
+        "[font=default-bold]============ " ..
+          firstToUpper(q) ..
+        " ============[/font]"
+      }
+    },
+    {
+      type = "int-setting",
+      name = q .. "-level",
+      setting_type = "startup",
+      order = i .. "-b-" .. q,
+      minimum = 1,
+      default_value = default_levels[q],
+    },
+    {
+      type = "double-setting",
+      name = q .. "-next-probability",
+      setting_type = "startup",
+      order = i .. "-c-" .. q,
+      minimum = 0.0,
+      maximum = 1.0,
+      default_value = default_next_prob[q],
+    },
+    {
+      type = "double-setting",
+      name = q .. "-beacon-power-usage-multiplier",
+      setting_type = "startup",
+      order = i .. "-d-" .. q,
+      minimum = 0.0,
+      default_value = default_beacon[q],
+    },
+    {
+      type = "double-setting",
+      name = q .. "-mining-drill-resource-drain-multiplier",
+      setting_type = "startup",
+      order = i .. "-e-" .. q,
+      minimum = 0.0,
+      maximum = 1.0,
+      default_value = default_drill[q],
+    },
+    {
+      type = "double-setting",
+      name = q .. "-science-pack-drain-multiplier",
+      setting_type = "startup",
+      order = i .. "-f-" .. q,
+      minimum = 0.0,
+      maximum = 1.0,
+      default_value = default_science[q],
+    },
+    {
+      type = "double-setting",
+      name = q .. "-crafting-machine-energy-usage-multiplier",
+      setting_type = "startup",
+      order = i .. "-g-" .. q,
+      minimum = 0.01,
+      default_value = default_crafting[q],
+    },
+  })
 end
 
 ----------------------------------------------------------------
--- Register visible + chain
+-- Customizable Quality Names compatibility
+-- (unchanged, safe)
 ----------------------------------------------------------------
 
-for idx, q in ipairs(enabled) do
-	local def = table.deepcopy(quality_defs[q])
-	local next_q = enabled[idx + 1]
+if mods["customizable-quality-names"] then
 
-	if next_q then
-		def.next = next_q
-	end
+  local default_names = {
+    normal      = "Standard",
+    uncommon    = "Improved",
+    rare        = "Superior",
+    epic        = "Exceptional",
+    legendary   = "Flawless",
+    mythical    = "Refined",
+    masterwork  = "Masterwork",
+    wondrous    = "Precise",
+    artifactual = "Perfect",
+  }
 
-	def.hidden = false
-	data:extend{ def }
-end
+  local qualities = {
+    "normal","uncommon","rare","epic","legendary",
+    "mythical","masterwork","wondrous","artifactual"
+  }
 
-----------------------------------------------------------------
--- Hook into legendary
-----------------------------------------------------------------
+  local quality_settings = {}
 
-local first_q = enabled[1]
-if first_q and data.raw.quality["legendary"] then
-	data.raw.quality["legendary"].next = first_q
+  table.insert(quality_settings, {
+    type = "bool-setting",
+    name = "sep-custom-names",
+    setting_type = "startup",
+    order = "0-0",
+    default_value = false,
+    allow_blank = true,
+    localised_name = {
+      "",
+      "[font=default-bold]=== Customizable Quality Names ===[/font]"
+    }
+  })
+
+  for i, quality_name in ipairs(qualities) do
+    table.insert(quality_settings, {
+      type = "string-setting",
+      name = quality_name .. "-custom-name-compat",
+      setting_type = "startup",
+      order = "0-" .. tostring(i),
+      default_value = default_names[quality_name],
+      localised_name = {
+        "",
+        {"quality-name." .. quality_name},
+        " ([img=quality." .. quality_name .. "])"
+      }
+    })
+  end
+
+  table.insert(quality_settings, {
+    type = "bool-setting",
+    name = "sep-custom-names-end",
+    setting_type = "startup",
+    order = "0-999",
+    default_value = false,
+    allow_blank = true,
+    localised_name = {
+      "",
+      "[font=default-bold]===============================[/font]"
+    }
+  })
+
+  data:extend(quality_settings)
 end
