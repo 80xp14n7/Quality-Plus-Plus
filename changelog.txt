@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.2
+Date: 02JUL26
+  Changes:
+    - Fixed settings implementation to define probability of skipping next quality tier.
+---------------------------------------------------------------------------------------------------
 Version: 1.0.1
 Date: 02JUL26
   Changes:

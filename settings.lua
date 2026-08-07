@@ -7,10 +7,10 @@ local default_level = {
   wondrous   = 8,
   artifactual= 10,
 }
-local default_next_probability = {
-  mythical   = 1,
-  masterwork = 1,
-  wondrous   = 1,
+local default_chain_probability = {
+  mythical   = 0.10,
+  masterwork = 0.10,
+  wondrous   = 0.10,
   artifactual= 0.00,
 }
 local default_beacon_power_usage_multiplier = {
@@ -87,12 +87,12 @@ for i, q in ipairs(mod_qualities) do
     },
     {
       type         = "double-setting",
-      name         = q.."-next-probability",
+      name         = q.."-chain-probability",
       setting_type = "startup",
       order        = i.. "-c-"..q,
       minimum      = 0.0,
       maximum      = 1.0,
-      default_value= default_next_probability[q],
+      default_value= default_chain_probability[q],
     },
     {
       type         = "double-setting",
