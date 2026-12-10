@@ -55,3 +55,8 @@ All qualities can be enabled/disabled and rebalanced through startup settings
 - Customizable Quality Names
 
 Please report issues on GitHub — they are easier to track there than on the mod portal.
+
+## Credits
+
+- **Catalyss** — original Quality++ mod author
+- **Puzz1ebox** — owner, MIT license (see LICENSE)
