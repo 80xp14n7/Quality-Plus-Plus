@@ -104,28 +104,21 @@ function HSVtoRGB(h, s, v)
 end
 
 -- Config
-local GROUP_SIZE = 10
-local IMAGES_TO_GENERATE = 233
-local BASE_VALUE = 1
-local VALUE_STEP = 0.04
+-- Golden-ratio conjugate: stepping the hue by this fraction of the color
+-- wheel keeps every consecutive color maximally distinct (no repeating
+-- sequence), while saturation stays high and value only dips gently so
+-- icons remain vivid even at high indices.
+local GOLDEN_RATIO_CONJ = 0.6180339887498949
 local SATURATION = 0.9
+local MIN_VALUE = 0.75
+local VALUE_STEP = 0.01
+local GROUP_SIZE = 10
 
--- Define base hues in HSV (10 hues like Python code)
-local BASE_HUES_HSV = {}
-for i = 0, 9 do
-    table.insert(BASE_HUES_HSV, i / 10)  -- h in [0,1]
-end
-
--- Get color for image index i (0-based)
+-- Get color for transcendent quality index i (1-based)
 function getColor(i)
-    local group_idx = math.floor(i / GROUP_SIZE)
-    local value = BASE_VALUE - group_idx * VALUE_STEP
-    if value < 0 then value = 0 end
-
-    local hue_idx = i % #BASE_HUES_HSV
-    local h = BASE_HUES_HSV[hue_idx + 1]  -- Lua tables are 1-indexed
+    local h = (i * GOLDEN_RATIO_CONJ) % 1
     local s = SATURATION
-    local v = value
+    local v = math.max(MIN_VALUE, 1 - VALUE_STEP * math.floor((i - 1) / GROUP_SIZE))
 
     local r, g, b = HSVtoRGB(h, s, v)
     return {r, g, b, 255}  -- final RGBA
