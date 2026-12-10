@@ -3,7 +3,7 @@
 -- ============================================================
 
 ----------------------------------------------------------------
--- Base qualities
+-- Base qualities (ONLY declared here)
 ----------------------------------------------------------------
 
 local mod_qualities = {
@@ -14,7 +14,7 @@ local mod_qualities = {
 }
 
 ----------------------------------------------------------------
--- Default values
+-- Default values (constants only)
 ----------------------------------------------------------------
 
 local default_levels = {
@@ -24,11 +24,14 @@ local default_levels = {
   artifactual = 10,
 }
 
+-- next_probability is 1 for every quality that has a next tier (vanilla
+-- normal..epic all use 1); the 10x drop per extra tier comes from
+-- chain_probability = 0.1 on the prototypes, not from this value.
 local default_next_prob = {
-  mythical    = 0.10,
-  masterwork  = 0.10,
-  wondrous    = 0.10,
-  artifactual = 0.00,
+  mythical    = 1.0,
+  masterwork  = 1.0,
+  wondrous    = 1.0,
+  artifactual = 1.0,
 }
 
 local default_beacon = {
@@ -60,7 +63,7 @@ local default_crafting = {
 }
 
 ----------------------------------------------------------------
--- Global balancing header
+-- Global balancing header + quality count
 ----------------------------------------------------------------
 
 data:extend({
@@ -82,30 +85,10 @@ data:extend({
     setting_type = "startup",
     order = "0-a-1",
     minimum = 0,
-    maximum = 200,
-    default_value = 50
+    maximum = 233,
+    default_value = 5
   }
 })
-
-----------------------------------------------------------------
--- Generate extra qualities (procedural)
-----------------------------------------------------------------
-
-local EXTRA_COUNT = settings.startup["qpp-extra-quality-count"].value
-local BASE_LEVEL  = default_levels.artifactual
-
-for i = 1, EXTRA_COUNT do
-  local q = "transcendent_" .. i
-
-  table.insert(mod_qualities, q)
-
-  default_levels[q]    = BASE_LEVEL + i
-  default_next_prob[q] = math.max(0.10 - (i * 0.0005), 0)
-  default_beacon[q]    = 1 / (20 + i)
-  default_drill[q]     = 1 / (20 + i)
-  default_science[q]   = math.max(0.90 - (i * 0.0003), 0.80)
-  default_crafting[q]  = math.max(0.25 - (i * 0.0005), 0.10)
-end
 
 ----------------------------------------------------------------
 -- Helpers
@@ -116,7 +99,8 @@ local function firstToUpper(str)
 end
 
 ----------------------------------------------------------------
--- Per-quality settings
+-- Base quality settings ONLY
+-- (Generated qualities are tuned via formulas later)
 ----------------------------------------------------------------
 
 for i, q in ipairs(mod_qualities) do
@@ -190,12 +174,10 @@ for i, q in ipairs(mod_qualities) do
 end
 
 ----------------------------------------------------------------
--- Customizable Quality Names compatibility
--- (unchanged, safe)
+-- Customizable Quality Names compatibility (unchanged)
 ----------------------------------------------------------------
 
 if mods["customizable-quality-names"] then
-
   local default_names = {
     normal      = "Standard",
     uncommon    = "Improved",

@@ -20,9 +20,10 @@ local quality_defs = {
 		level = 6,
 		order = "f",
 		color = {214, 169, 32, 255},
-		next_probability = 0.1,
+		next_probability = 1,
+		chain_probability = 0.1,
 		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-mythical.png",
+		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-mythical.png",
 		beacon_power_usage_multiplier = 1/8,
 		mining_drill_resource_drain_multiplier = 1/8,
 		science_pack_drain_multiplier = 94/100,
@@ -34,9 +35,10 @@ local quality_defs = {
 		level = 7,
 		order = "g",
 		color = {230, 11, 30, 255},
-		next_probability = 0.1,
+		next_probability = 1,
+		chain_probability = 0.1,
 		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-masterwork.png",
+		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-masterwork.png",
 		beacon_power_usage_multiplier = 1/10,
 		mining_drill_resource_drain_multiplier = 1/10,
 		science_pack_drain_multiplier = 93/100,
@@ -48,9 +50,10 @@ local quality_defs = {
 		level = 8,
 		order = "h",
 		color = {217, 13, 145, 255},
-		next_probability = 0.1,
+		next_probability = 1,
+		chain_probability = 0.1,
 		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-wondrous.png",
+		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-wondrous.png",
 		beacon_power_usage_multiplier = 1/12,
 		mining_drill_resource_drain_multiplier = 1/12,
 		science_pack_drain_multiplier = 92/100,
@@ -62,9 +65,10 @@ local quality_defs = {
 		level = 10,
 		order = "i",
 		color = {98, 181, 179, 255},
-		next_probability = 0.0,
+		next_probability = 1,
+		chain_probability = 0.1,
 		subgroup = "qualities",
-		icon = "__Quality-Plus-Plus__/graphics/icons/quality-artifactual.png",
+		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-artifactual.png",
 		beacon_power_usage_multiplier = 1/20,
 		mining_drill_resource_drain_multiplier = 1/20,
 		science_pack_drain_multiplier = 90/100,
@@ -76,12 +80,72 @@ local quality_defs = {
 -- Procedural qualities
 ----------------------------------------------------------------
 
+-- h, s, v in [0,1], returns r,g,b in [0,255]
+function HSVtoRGB(h, s, v)
+    local r, g, b
+
+    local i = math.floor(h * 6)
+    local f = h * 6 - i
+    local p = v * (1 - s)
+    local q = v * (1 - f * s)
+    local t = v * (1 - (1 - f) * s)
+
+    i = i % 6
+
+    if i == 0 then r, g, b = v, t, p
+    elseif i == 1 then r, g, b = q, v, p
+    elseif i == 2 then r, g, b = p, v, t
+    elseif i == 3 then r, g, b = p, q, v
+    elseif i == 4 then r, g, b = t, p, v
+    elseif i == 5 then r, g, b = v, p, q
+    end
+
+    return math.floor(r * 255), math.floor(g * 255), math.floor(b * 255)
+end
+
+-- Config
+local GROUP_SIZE = 10
+local IMAGES_TO_GENERATE = 233
+local BASE_VALUE = 1
+local VALUE_STEP = 0.04
+local SATURATION = 0.9
+
+-- Define base hues in HSV (10 hues like Python code)
+local BASE_HUES_HSV = {}
+for i = 0, 9 do
+    table.insert(BASE_HUES_HSV, i / 10)  -- h in [0,1]
+end
+
+-- Get color for image index i (0-based)
+function getColor(i)
+    local group_idx = math.floor(i / GROUP_SIZE)
+    local value = BASE_VALUE - group_idx * VALUE_STEP
+    if value < 0 then value = 0 end
+
+    local hue_idx = i % #BASE_HUES_HSV
+    local h = BASE_HUES_HSV[hue_idx + 1]  -- Lua tables are 1-indexed
+    local s = SATURATION
+    local v = value
+
+    local r, g, b = HSVtoRGB(h, s, v)
+    return {r, g, b, 255}  -- final RGBA
+end
+
 local BASE_LEVEL = quality_defs.artifactual.level
-local BASE_ORDER = string.byte("i")
-local BASE_ICON  = quality_defs.artifactual.icon
+
+local function getTranscendentIcon(color)
+	return {
+		{
+			icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-transcendent_blank.png",
+			icon_size = 64,
+			tint = color
+		}
+	}
+end
 
 for i = 1, EXTRA_COUNT do
 	local name = "transcendent_" .. i
+	local color = getColor(i)
 
 	mod_qualities[#mod_qualities + 1] = name
 
@@ -89,35 +153,38 @@ for i = 1, EXTRA_COUNT do
 		type = "quality",
 		name = name,
 		level = BASE_LEVEL + i,
-		order = string.char(BASE_ORDER + i),
+		order = "z[quality]-" .. string.format("%05d", i),
 		subgroup = "qualities",
-		icon = BASE_ICON,
 
-		next_probability = math.max(0.1 - (i * 0.0005), 0),
+		icons = getTranscendentIcon(color),
+
+		next_probability = 1,
+		chain_probability = 0.1,
 
 		beacon_power_usage_multiplier = 1 / (20 + i),
 		mining_drill_resource_drain_multiplier = 1 / (20 + i),
 		science_pack_drain_multiplier = math.max(0.90 - (i * 0.0003), 0.80),
 		crafting_machine_energy_usage_multiplier = math.max(0.25 - (i * 0.0005), 0.10),
 
-		color = {
-			100 + (i * 3) % 155,
-			180 - (i * 2) % 120,
-			200 + (i * 5) % 55,
-			255
-		}
+		color = color
 	}
 end
-
 ----------------------------------------------------------------
 -- Enable filtering
 ----------------------------------------------------------------
 
 local enabled = {}
+
 for _, q in ipairs(mod_qualities) do
-	if settings.startup["sep-multiplier-header-m-" .. q]
-	   and settings.startup["sep-multiplier-header-m-" .. q].value then
-		table.insert(enabled, q)
+	if quality_defs[q] then
+		if settings.startup["sep-multiplier-header-m-"..q] then
+			if settings.startup["sep-multiplier-header-m-"..q].value then
+				table.insert(enabled, q)
+			end
+		else
+			-- Procedural qualities: always enabled
+			table.insert(enabled, q)
+		end
 	end
 end
 
