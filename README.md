@@ -1,6 +1,4 @@
-# Quality² | More Extended Qualities
-
-by Catalyss - Just a personal fork of Puzz1ebox's Quality++ | Extended Qualities
+# More Quality Plus Plus (Quality²)
 
 This fork extends the quality system far beyond Legendary. Lineage:
 **Puzz1ebox** created the original *Quality++ | Extended Qualities*, and **Catalyss**
