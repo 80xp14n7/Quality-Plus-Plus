@@ -2,7 +2,9 @@
 
 by Catalyss - Just a personal fork of Puzz1ebox's Quality++ | Extended Qualities
 
-This fork extends the quality system far beyond Legendary.
+This fork extends the quality system far beyond Legendary. Lineage:
+**Puzz1ebox** created the original *Quality++ | Extended Qualities*, and **Catalyss**
+forked it into *Quality²* — this repository builds on that fork.
 
 It adds 4 new base qualities chained after Legendary — **Mythical**, **Masterwork**,
 **Wondrous**, and **Artifactual** — plus a configurable number of procedural
@@ -59,5 +61,5 @@ Please report issues on GitHub — they are easier to track there than on the mo
 
 ## Credits
 
-- **Catalyss** — original Quality++ mod author
-- **Puzz1ebox** — owner, MIT license (see LICENSE)
+- **Puzz1ebox** — original *Quality++ | Extended Qualities* author, owner, MIT license (see LICENSE)
+- **Catalyss** — author of the *Quality²* fork this repository is based on
