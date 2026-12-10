@@ -1,7 +1,8 @@
-# More Quality Plus Plus (Quality²)
+# Quality² | More Extended Qualities
 
-Fork of [Quality++](https://mods.factorio.com/mod/Quality-Plus-Plus) that extends the
-quality system far beyond Legendary.
+by Catalyss - Just a personal fork of Puzz1ebox's Quality++ | Extended Qualities
+
+This fork extends the quality system far beyond Legendary.
 
 It adds 4 new base qualities chained after Legendary — **Mythical**, **Masterwork**,
 **Wondrous**, and **Artifactual** — plus a configurable number of procedural

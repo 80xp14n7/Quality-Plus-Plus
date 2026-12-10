@@ -6,7 +6,7 @@
   "author": "Catalyss",
   "homepage": "",
   "license": "MIT",
-  "description": "Fork of 'Quality++' to add more procedural qualities.",
+  "description": "Just a personal fork of Puzz1ebox's Quality++ | Extended Qualities",
   "quality_required": true,
   "dependencies": [
     "base >= 2.1",
