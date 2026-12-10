@@ -1,5 +1,102 @@
 ---------------------------------------------------------------------------------------------------
-Version: 0.0.2
+Version: 0.0.2 (Quality² + n fork)
+  Changes:
+    - Fork lineage: Puzz1ebox's Quality++ -> Catalyss' Quality² -> this fork (Quality² + n, by 80xp14n7 and AI)
+    - Fixed next_probability scaling: 1 with chain_probability 0.1 at every tier (Legendary -> Mythical now 6.25% with legendary QM3)
+    - Dynamic golden-ratio colors for all Transcendent tiers
+    - Transcendent tier count configurable via qpp-extra-quality-count, up to 32767
+---------------------------------------------------------------------------------------------------
+Version: 1.0.2
+Date: 02JUL26
+  Changes:
+    - Fixed settings implementation to define probability of skipping next quality tier.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.1
+Date: 02JUL26
+  Changes:
+    - Adjusted probabilities to work with the new quality prototype math. [Bug]
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 02JUL26
+  Changes:
+    - Added new locomotive prototype fields to the new quality definitions so they can be explicitly tuned (since the default math is wrong for some reason)..
+    - Cleaned up user config. Added locomotive settings to user config for fine-tuning.
+    - Cleaned up dependencies slightly.
+    - Updated localization.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.12
 Date: 18JUL25
   Changes:
-    - 2.1
+    - Added native compatability for quality buttons. Threshhold is set at 18.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.11
+Date: 12JUL25
+  Changes:
+    - Bug fixes (Shiny compatability).
+---------------------------------------------------------------------------------------------------
+Version: 0.0.10
+Date: 12JUL25
+  Changes:
+    - Bug Fixes
+    - --- (u/Ambit205) Correctly identified a bug where configs were not being applied. Fixed.
+    - Balance adjustments
+    - --- All Qualities: Science pack drain adjusted to be = 1 - (level / 100).
+    - --- Mythical: Level has been reduced from 7 to 6
+    - --- Masterwork: Level has been reduced from 10 to 7
+    - --- Wondrous: Level has been reduced from 14 to 8
+    - --- Artifactual: Level has been reduced from 20 to 10
+    - PSA: you can still adjust the levels and parameters to your liking.
+    - Code cleanup
+---------------------------------------------------------------------------------------------------
+Version: 0.0.9
+Date: 10JUL25
+  Changes:
+    - Slightly adjusted default next_probabiity from Wondrous -> Artifactual
+    - Adjusted the name of the mod. There is a need to seperate functionality into multiple mods.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.8
+Date: 07JUL25
+  Changes:
+    - Allowed various qualities to be enabled/disabled.
+    - You can do this in the settings by checking/unchecking the box next to the qual's name.
+    - By default these values are true.
+    - Added logic to dynamically stitch together next quality choice.
+    - You can also "skip qualities" by enabling things in a strange order:
+      -  masterwork -> artifactual, would be how things progressed if you enabled only those quals.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.7
+Date: 04JUL25
+  Changes:
+    - Exposed various settings so that users can tweak qualities to their liking.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.6
+Date: 03JUL25
+  Changes:
+    - Added compatability patch for Customizable Quality Names.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.5
+Date: 02JUL25
+  Changes:
+    - Added compatability patch for QualityBioLab.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.4
+Date: 02JUL25
+  Changes:
+    - Fixes for spelling errors.
+    - Added file for proper migration of qualities (Wonderous -> Wondrous).
+    - Do not be alarmed if you see recycling recipes change.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.3
+Date: 02JUL25
+  Changes:
+    - Tweaked values of qualities once more.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.2
+Date: 01JUL25
+  Changes:
+    - Widely tweaked the values of all additional qualities.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.1
+Date: 01JUL25
+  Changes:
+    - Release
