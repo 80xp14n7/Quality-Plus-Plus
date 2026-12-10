@@ -85,7 +85,7 @@ data:extend({
     setting_type = "startup",
     order = "0-a-1",
     minimum = 0,
-    maximum = 233,
+    maximum = 1000,
     default_value = 5
   }
 })
