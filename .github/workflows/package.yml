@@ -19,17 +19,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Read mod name and version
+        id: mod
+        run: |
+          echo "name=$(python3 -c "import json; print(json.load(open('info.json'))['name'])")" >> "$GITHUB_OUTPUT"
+          echo "version=$(python3 -c "import json; print(json.load(open('info.json'))['version'])")" >> "$GITHUB_OUTPUT"
+
       - name: Build mod zip
         run: bash package.sh
 
       - name: Upload as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: factorio-mod-zip
-          path: More-Quality-Plus-Plus_*.zip
+          name: ${{ steps.mod.outputs.name }}_${{ steps.mod.outputs.version }}
+          path: ${{ steps.mod.outputs.name }}_*.zip
 
       - name: Attach zip to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: More-Quality-Plus-Plus_*.zip
+          files: ${{ steps.mod.outputs.name }}_*.zip

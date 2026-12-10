@@ -21,6 +21,7 @@ cp -r . "$TMP/$STAGE/"
 # Remove everything that must not ship
 rm -rf \
   "$TMP/$STAGE/.git" \
+  "$TMP/$STAGE/.github" \
   "$TMP/$STAGE/.vscode" \
   "$TMP/$STAGE/dev" \
   "$TMP/$STAGE/graphics/unused" \
