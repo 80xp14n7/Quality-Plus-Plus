@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.5
+  Changes:
+    - Transcendent display names use '<prefix> +n' scheme (Astral/Ethereal/Celestial/Divine specials kept)
+    - chain_probability scales per +n tier (0.2, 0.3, ... capped at 0.9); base tiers keep vanilla 0.1
+---------------------------------------------------------------------------------------------------
 Version: 0.0.4
   Changes:
     - Tiered transcendent levels (skip pattern per 13 tiers) and prefix naming (Astral/Ethereal/Celestial/Divine, then "<prefix> Transcendent n")
