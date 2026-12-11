@@ -126,6 +126,44 @@ end
 
 local BASE_LEVEL = quality_defs.artifactual.level
 
+-- Level scaling: quality chain index k (0=normal .. 8=artifactual, 9+=transcendent).
+-- Every 13 indices, 4 levels are skipped: +1 extra after index == 3 or 7 (mod 13),
+-- +2 extra after index == 11 (mod 13). Reproduces: 0,1,2,3,5,6,7,8,10,11,12,13,16,...
+local function levelGap(prev_index)
+	local m = prev_index % 13
+	if m == 11 then return 3 end
+	if m == 3 or m == 7 then return 2 end
+	return 1
+end
+
+-- Naming: indices 9..12 are the fixed specials; from index 13 on, quality k is
+-- "<name of index k-13n> Transcendent n" with n = floor((k-13)/13)+1, so the 13-quality
+-- cycle repeats as Normal Transcendent 1.., Divine Transcendent 1.., Normal Transcendent 2..
+local BASE_NAMES = {
+	"normal", "uncommon", "rare", "epic", "legendary",
+	"mythical", "masterwork", "wondrous", "artifactual",
+}
+local SPECIAL_NAMES = {
+	[9] = "tier_astral", [10] = "tier_ethereal",
+	[11] = "tier_celestial", [12] = "tier_divine",
+}
+
+local function chainName(k)
+	local special = SPECIAL_NAMES[k]
+	if special then
+		return {"quality-name." .. special}
+	end
+	local n = math.floor((k - 13) / 13) + 1
+	local prefix_idx = k - 13 * n
+	local prefix
+	if prefix_idx < 9 then
+		prefix = {"quality-name." .. BASE_NAMES[prefix_idx + 1]}
+	else
+		prefix = {"quality-name." .. SPECIAL_NAMES[prefix_idx]}
+	end
+	return {"quality-name.transcendent_tier", prefix, tostring(n)}
+end
+
 local function getTranscendentIcon(color)
 	return {
 		{
@@ -136,17 +174,19 @@ local function getTranscendentIcon(color)
 	}
 end
 
+local prev_level = BASE_LEVEL
 for i = 1, EXTRA_COUNT do
 	local name = "transcendent_" .. i
 	local color = getColor(i)
+	prev_level = prev_level + levelGap(8 + i - 1)
 
 	mod_qualities[#mod_qualities + 1] = name
 
 	quality_defs[name] = {
 		type = "quality",
 		name = name,
-		localised_name = {"quality-name.transcendent", tostring(i)},
-		level = BASE_LEVEL + i,
+		localised_name = chainName(8 + i),
+		level = prev_level,
 		order = "z[quality]-" .. string.format("%05d", i),
 		subgroup = "qualities",
 
