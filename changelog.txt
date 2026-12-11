@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.4
+  Changes:
+    - Tiered transcendent levels (skip pattern per 13 tiers) and prefix naming (Astral/Ethereal/Celestial/Divine, then "<prefix> Transcendent n")
+    - QualityBioLab compat: level-based science drain (1 - level/100) for all added qualities incl. transcendent
+    - README updated; fixed localised_name parameter type for transcendent tiers
+---------------------------------------------------------------------------------------------------
 Version: 0.0.2 (Quality² + n fork)
   Changes:
     - Fork lineage: Puzz1ebox's Quality++ -> Catalyss' Quality² -> this fork (Quality² + n, by 80xp14n7 and AI)

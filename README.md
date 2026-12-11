@@ -42,9 +42,15 @@ science pack drain 95/100.
 | Wondrous   | 8     | 1/12         | 1/12        | 92/100        | 1/3             |
 | Artifactual| 10    | 1/20         | 1/20        | 90/100        | 1/4             |
 
-Transcendent N (N = 1 … `qpp-extra-quality-count`):
+Transcendent tiers (N = 1 … `qpp-extra-quality-count`):
 
-- Level: `10 + N`
+- Level: tiered scaling — every 13 tiers, 4 levels are skipped (levels run
+  0,1,2,3,5,6,7,8,10,11,12,13,16,17,…). The first four are named **Astral**,
+  **Ethereal**, **Celestial**, **Divine**; after that each tier is named
+  `<prefix> Transcendent n`, e.g. Normal Transcendent 1 … Divine Transcendent 1,
+  then Normal Transcendent 2 …
+- Level formula: `level(k) = level(k-1) + gap`, with extra skips after chain
+  index ≡ 3, 7 (mod 13) (+1 level) and ≡ 11 (mod 13) (+2 levels)
 - Beacon power / drill drain: `1 / (20 + N)`
 - Science drain: `max(0.90 − 0.0003·N, 0.80)`
 - Crafting energy: `max(0.25 − 0.0005·N, 0.10)`
