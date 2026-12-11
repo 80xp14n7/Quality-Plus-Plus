@@ -51,4 +51,5 @@ end
 
 
 require("__More-Quality-Plus-Plus__.prototypes.compatibility.qualitybiolab")
+require("__More-Quality-Plus-Plus__.prototypes.compatibility.player-recycling")
 require("__More-Quality-Plus-Plus__.prototypes.compatibility.customizable-quality-names")

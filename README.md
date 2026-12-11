@@ -72,6 +72,7 @@ All qualities can be enabled/disabled and rebalanced through startup settings
 ## Built-in compatibility
 
 - QualityBioLab: https://mods.factorio.com/mod/QualityBioLab
+- Player Recycling: https://github.com/PickledCow/player-recycling (added tiers unlock with legendary-quality)
 - Customizable Quality Names
 
 Please report issues on GitHub — they are easier to track there than on the mod portal.

@@ -12,6 +12,7 @@
     "base >= 2.1",
     "quality >= 2.1",
     "space-age >= 2.1",
-    "? customizable-quality-names"
+    "? customizable-quality-names",
+    "? player-recycling"
   ]
 }
