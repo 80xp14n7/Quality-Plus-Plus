@@ -44,6 +44,16 @@ science pack drain 95/100.
 | Wondrous   | 8     | 1/12         | 1/12        | 92/100        | 1/3             |
 | Artifactual| 10    | 1/20         | 1/20        | 90/100        | 1/4             |
 
+Named special tiers (first four transcendent qualities; multipliers follow the
+transcendent formulas below with N = 1–4):
+
+| Quality   | Level | Beacon power | Drill drain | Science drain        | Crafting energy      |
+|-----------|-------|--------------|-------------|----------------------|----------------------|
+| Astral    | 11    | 1/21         | 1/21        | max(0.90−0.0003N, 0.80) | max(0.25−0.0005N, 0.10) |
+| Ethereal  | 12    | 1/22         | 1/22        | ”                    | ”                    |
+| Celestial | 13    | 1/23         | 1/23        | ”                    | ”                    |
+| Divine    | 16    | 1/24         | 1/24        | ”                    | ”                    |
+
 Transcendent tiers (N = 1 … `qpp-extra-quality-count`):
 
 - Level: tiered scaling — every 13 tiers, 4 levels are skipped (levels run
