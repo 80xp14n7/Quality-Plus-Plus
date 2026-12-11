@@ -86,7 +86,7 @@ data:extend({
     order = "0-a-1",
     minimum = 0,
     maximum = 32767, -- int16 max
-    default_value = 5
+    default_value = 120
   }
 })
 

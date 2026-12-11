@@ -8,7 +8,7 @@ forked it into *Quality²*, and this repository extends that fork.
 
 It adds 4 new base qualities chained after Legendary — **Mythical**, **Masterwork**,
 **Wondrous**, and **Artifactual** — plus a configurable number of procedural
-**Transcendent N** qualities (default 5, up to 32767 via the
+**Transcendent N** qualities (default 120, up to 32767 via the
 `qpp-extra-quality-count` startup setting). Each Transcendent tier gets a dynamically
 generated, visually distinct icon color (golden-ratio hue stepping), so no two
 neighboring tiers look alike.
@@ -27,9 +27,7 @@ and `chain_probability = 0.1`, exactly like vanilla normal → epic:
 - Each **additional** level gained in the same roll is `chain_probability`× less likely:
   P(gain ≥ k levels) = quality_bonus × chain^(k−1). Base qualities and the named specials
   use vanilla's 0.1 (0.625% for two levels, 0.0625% for three, …); each `+n` transcendent
-  tier raises it by 0.1 (Normal +1 → 0.2, +2 → 0.3, …), capped at 1. At chain = 1 every
-  successful roll cascades straight to the top tier — an intentional game-breaking
-  reward for reaching the highest +n tiers.
+  tier raises it by 0.1 (Normal +1 → 0.2, +2 → 0.3, …), capped at 1.
 
 Reference for how final stats are calculated:
 https://lua-api.factorio.com/latest/prototypes/QualityPrototype.html

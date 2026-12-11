@@ -166,8 +166,6 @@ end
 
 -- chain_probability per tier: 0.1 for base qualities and the named specials,
 -- rising by 0.1 per +n tier (Normal +1 -> 0.2, +2 -> 0.3, ...), capped at 1.
--- At chain = 1, P(gain >= k) = Q * chain^(k-1) = Q for all k: every successful roll
--- cascades straight to the top tier. Intentional late-game "game breaking" reward.
 local function tierChain(n)
 	if n <= 0 then return 0.1 end
 	return math.min(0.1 * (n + 1), 1.0)
