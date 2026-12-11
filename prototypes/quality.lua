@@ -164,6 +164,15 @@ local function chainName(k)
 	return {"quality-name.transcendent_tier", prefix, tostring(n)}
 end
 
+-- chain_probability per tier: 0.1 for base qualities and the named specials,
+-- rising by 0.1 per +n tier (Normal +1 -> 0.2, +2 -> 0.3, ...), capped at 0.9.
+-- Must stay < 1: P(gain >= k) = Q * chain^(k-1), and chain = 1 would send every
+-- successful roll straight to the top tier.
+local function tierChain(n)
+	if n <= 0 then return 0.1 end
+	return math.min(0.1 * (n + 1), 0.9)
+end
+
 local function getTranscendentIcon(color)
 	return {
 		{
@@ -178,14 +187,17 @@ local prev_level = BASE_LEVEL
 for i = 1, EXTRA_COUNT do
 	local name = "transcendent_" .. i
 	local color = getColor(i)
-	prev_level = prev_level + levelGap(8 + i - 1)
+	local k = 8 + i
+	prev_level = prev_level + levelGap(k - 1)
+	local n = 0
+	if k > 12 then n = math.floor((k - 13) / 13) + 1 end
 
 	mod_qualities[#mod_qualities + 1] = name
 
 	quality_defs[name] = {
 		type = "quality",
 		name = name,
-		localised_name = chainName(8 + i),
+		localised_name = chainName(k),
 		level = prev_level,
 		order = "z[quality]-" .. string.format("%05d", i),
 		subgroup = "qualities",
@@ -193,7 +205,7 @@ for i = 1, EXTRA_COUNT do
 		icons = getTranscendentIcon(color),
 
 		next_probability = 1,
-		chain_probability = 0.1,
+		chain_probability = tierChain(n),
 
 		beacon_power_usage_multiplier = 1 / (20 + i),
 		mining_drill_resource_drain_multiplier = 1 / (20 + i),
