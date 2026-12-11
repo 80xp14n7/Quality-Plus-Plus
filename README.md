@@ -27,8 +27,9 @@ and `chain_probability = 0.1`, exactly like vanilla normal → epic:
 - Each **additional** level gained in the same roll is `chain_probability`× less likely:
   P(gain ≥ k levels) = quality_bonus × chain^(k−1). Base qualities and the named specials
   use vanilla's 0.1 (0.625% for two levels, 0.0625% for three, …); each `+n` transcendent
-  tier raises it by 0.1 (Normal +1 → 0.2, +2 → 0.3, …), capped at 0.9. It must stay below 1 —
-  at chain = 1 every successful roll would cascade straight to the top tier.
+  tier raises it by 0.1 (Normal +1 → 0.2, +2 → 0.3, …), capped at 1. At chain = 1 every
+  successful roll cascades straight to the top tier — an intentional game-breaking
+  reward for reaching the highest +n tiers.
 
 Reference for how final stats are calculated:
 https://lua-api.factorio.com/latest/prototypes/QualityPrototype.html
