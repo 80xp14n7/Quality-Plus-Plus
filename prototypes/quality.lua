@@ -13,6 +13,13 @@ local mod_qualities = {
 	"artifactual"
 }
 
+-- chain_probability per mod tier: harmonic scaling chain(k) = (k+1)/(k+2), so the
+-- cumulative cascade telescopes: P(reach tier k) ~ 0.6/(k+1) of the entry roll.
+-- Always < 1 (max ~0.992 at the default 120 tiers), so no roll ever teleports to the top.
+local function chainProb(k)
+	return (k + 1) / (k + 2)
+end
+
 local quality_defs = {
 	mythical = {
 		type = "quality",
@@ -21,7 +28,7 @@ local quality_defs = {
 		order = "f",
 		color = {214, 169, 32, 255},
 		next_probability = 1,
-		chain_probability = 0.1,
+		chain_probability = chainProb(5),
 		subgroup = "qualities",
 		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-mythical.png",
 		beacon_power_usage_multiplier = 1/8,
@@ -36,7 +43,7 @@ local quality_defs = {
 		order = "g",
 		color = {230, 11, 30, 255},
 		next_probability = 1,
-		chain_probability = 0.1,
+		chain_probability = chainProb(6),
 		subgroup = "qualities",
 		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-masterwork.png",
 		beacon_power_usage_multiplier = 1/10,
@@ -51,7 +58,7 @@ local quality_defs = {
 		order = "h",
 		color = {217, 13, 145, 255},
 		next_probability = 1,
-		chain_probability = 0.1,
+		chain_probability = chainProb(7),
 		subgroup = "qualities",
 		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-wondrous.png",
 		beacon_power_usage_multiplier = 1/12,
@@ -66,7 +73,7 @@ local quality_defs = {
 		order = "i",
 		color = {98, 181, 179, 255},
 		next_probability = 1,
-		chain_probability = 0.1,
+		chain_probability = chainProb(8),
 		subgroup = "qualities",
 		icon = "__More-Quality-Plus-Plus__/graphics/icons/quality-artifactual.png",
 		beacon_power_usage_multiplier = 1/20,
@@ -194,7 +201,7 @@ for i = 1, EXTRA_COUNT do
 		icons = getTranscendentIcon(color),
 
 		next_probability = 1,
-		chain_probability = 0.1,
+		chain_probability = chainProb(k),
 
 		beacon_power_usage_multiplier = 1 / math.min(20 + i, 99), -- engine min is 0.01; 1/99 stays strictly above it (float32-safe)
 		mining_drill_resource_drain_multiplier = 1 / math.min(20 + i, 99),
