@@ -1,4 +1,8 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.6
+  Changes:
+    - Dropped the player-recycling compat patch (support moved to the forked player-recycling mod)
+---------------------------------------------------------------------------------------------------
 Version: 0.0.5
   Changes:
     - Transcendent display names use '<prefix> +n' scheme (Astral/Ethereal/Celestial/Divine specials kept)
