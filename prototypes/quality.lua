@@ -205,8 +205,8 @@ for i = 1, EXTRA_COUNT do
 		next_probability = 1,
 		chain_probability = tierChain(n),
 
-		beacon_power_usage_multiplier = math.max(1 / (20 + i), 0.01), -- engine minimum
-		mining_drill_resource_drain_multiplier = math.max(1 / (20 + i), 0.01),
+		beacon_power_usage_multiplier = 1 / math.min(20 + i, 99), -- engine min is 0.01; 1/99 stays strictly above it (float32-safe)
+		mining_drill_resource_drain_multiplier = 1 / math.min(20 + i, 99),
 		science_pack_drain_multiplier = math.max(0.90 - (i * 0.0003), 0.80),
 		crafting_machine_energy_usage_multiplier = math.max(0.25 - (i * 0.0005), 0.10),
 
