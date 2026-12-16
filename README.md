@@ -25,9 +25,11 @@ and `chain_probability = 0.1`, exactly like vanilla normal → epic:
   With a legendary Quality Module 3 (6.25% quality bonus) that is **6.25% per craft
   at every tier**, including Legendary → Mythical.
 - Each **additional** level gained in the same roll is `chain_probability`× less likely:
-  P(gain ≥ k levels) = quality_bonus × chain^(k−1). Base qualities and the named specials
-  use vanilla's 0.1 (0.625% for two levels, 0.0625% for three, …); each `+n` transcendent
-  tier raises it by 0.1 (Normal +1 → 0.2, +2 → 0.3, …), capped at 1.
+  P(gain ≥ k levels) = quality_bonus × chain^(k−1), with a flat `chain_probability = 0.1`
+  on every tier, vanilla and added alike (0.625% for two levels, 0.0625% for three, …).
+  The chain never scales with the tier and never reaches 1, so no roll teleports to the
+  top; higher tiers are reached by crafting from higher-quality ingredients, since the
+  roll starts at the ingredient's quality.
 
 Reference for how final stats are calculated:
 https://lua-api.factorio.com/latest/prototypes/QualityPrototype.html

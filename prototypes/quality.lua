@@ -164,13 +164,6 @@ local function chainName(k)
 	return {"quality-name.transcendent_tier", prefix, tostring(n)}
 end
 
--- chain_probability per tier: 0.1 for base qualities and the named specials,
--- rising by 0.1 per +n tier (Normal +1 -> 0.2, +2 -> 0.3, ...), capped at 1.
-local function tierChain(n)
-	if n <= 0 then return 0.1 end
-	return math.min(0.1 * (n + 1), 1.0)
-end
-
 local function getTranscendentIcon(color)
 	return {
 		{
@@ -187,8 +180,6 @@ for i = 1, EXTRA_COUNT do
 	local color = getColor(i)
 	local k = 8 + i
 	prev_level = prev_level + levelGap(k - 1)
-	local n = 0
-	if k > 12 then n = math.floor((k - 13) / 13) + 1 end
 
 	mod_qualities[#mod_qualities + 1] = name
 
@@ -203,7 +194,7 @@ for i = 1, EXTRA_COUNT do
 		icons = getTranscendentIcon(color),
 
 		next_probability = 1,
-		chain_probability = tierChain(n),
+		chain_probability = 0.1,
 
 		beacon_power_usage_multiplier = 1 / math.min(20 + i, 99), -- engine min is 0.01; 1/99 stays strictly above it (float32-safe)
 		mining_drill_resource_drain_multiplier = 1 / math.min(20 + i, 99),
