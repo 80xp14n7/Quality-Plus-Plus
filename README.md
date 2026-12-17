@@ -26,13 +26,14 @@ own tiers scale harmonically (see below):
   With a legendary Quality Module 3 (6.25% quality bonus) that is **6.25% per craft
   at every tier**, including Legendary → Mythical.
 - Each **additional** level gained in the same roll uses the current tier's
-  `chain_probability`. Mod tiers use harmonic scaling `chain(k) = (k+1)/(k+2)`
+  `chain_probability`. Mod tiers use harmonic scaling `chain(k) = min((k+1)/(k+2), 0.995)`
   (k = 5 Mythical, 6 Masterwork, … 8 Artifactual, 9+ transcendent), so the cumulative
   cascade telescopes: from an ingredient at chain index s, **P(reach tier k) =
   quality_bonus × (s+2)/(k+1)** (each vanilla hop before it multiplies by 0.1).
   From legendary plates (s = 4) at Q = 100%: 85.7% Masterwork, 66.7% Artifactual,
-  46.2% Divine, 28.6% Artifactual +1, 4.65% Transcendent 120. The chain never reaches
-  1, so no roll ever teleports to the top; deep tiers stay rare but possible. Higher
+  46.2% Divine, 28.6% Artifactual +1, 4.65% Transcendent 120. The 0.995 cap keeps the
+  chain strictly below 1 at any tier count, so no roll ever teleports to the top; deep
+  tiers stay rare but possible. Higher
   tiers are reached by crafting from higher-quality ingredients, since the roll
   starts at the ingredient's quality.
 

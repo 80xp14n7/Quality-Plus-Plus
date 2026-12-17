@@ -13,11 +13,13 @@ local mod_qualities = {
 	"artifactual"
 }
 
--- chain_probability per mod tier: harmonic scaling chain(k) = (k+1)/(k+2), so the
--- cumulative cascade telescopes: P(reach tier k) ~ 0.6/(k+1) of the entry roll.
--- Always < 1 (max ~0.992 at the default 120 tiers), so no roll ever teleports to the top.
+-- chain_probability per mod tier: harmonic scaling chain(k) = (k+1)/(k+2), capped at
+-- 0.995, so the cumulative cascade telescopes: P(reach tier k) ~ 0.6/(k+1) of the entry
+-- roll. The cap keeps the chain strictly < 1 even at the 32767-tier setting (it binds
+-- from k >= 198; at the default 120 tiers the max chain is 129/130 ~ 0.9923), so no roll
+-- ever teleports to the top.
 local function chainProb(k)
-	return (k + 1) / (k + 2)
+	return math.min((k + 1) / (k + 2), 0.995)
 end
 
 local quality_defs = {
